@@ -1,4 +1,4 @@
-## P2P Network Simulator
+### Overview
 
 A REST API application to simulate a **p2p network** with a tree topology. Following are the endpoints to interact with the program using HTTP calls
 
