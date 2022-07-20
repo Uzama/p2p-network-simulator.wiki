@@ -172,7 +172,7 @@ remaining children (3, 4) join to the network where node has more capacity.
 
 Re order happens after a node leaving from the network. It happens at child node or parent node of the leaving node. Recursively re order the node to make sure that the tree's depth would become smaller. The node moving up words based on its capacity and its parent's capacity.
 
-if the node has sufficient capacity (parent node capacity +1) than its parent, then re order the node with its parent. it means make the parent node as child of the node. this process continue till the node capacity is not enough to re order or it reaches the root of the node
+if the node has sufficient capacity (parent node capacity +1), then re order the node with its parent. it means make the parent node as child of the node. this process continue till the node capacity is not enough to re order or it reaches the root of the node
 
 ```
 	    3(3)
