@@ -64,7 +64,7 @@ Add the new node to a node which contains most capacity in the network.
 	  3(1)  
 ```
 
-### How new node leave from the network?
+### How a node leave from the network?
 
 There are several cases can happen while a node leaving from the network
 
@@ -166,4 +166,50 @@ remaining children (3, 4) join to the network where node has more capacity.
 	     3(1) 
           
            re order happens at node 7
+```
+
+### How re order happens?
+
+Re order happens after a node leaving from the network. It happens at child node or parent node of the leaving node. Recursively re order the node to make sure that the tree's depth would become smaller. The node moving up words based on its capacity and its parent's capacity.
+
+if the node has sufficient capacity (parent node capacity +1) than its parent, then re order the node with its parent. it means make the parent node as child of the node. this process continue till the node capacity is not enough to re order or it reaches the root of the node
+
+```
+	    3(3)
+          /  |  \
+       4(0) 5(1) 6(0)
+	     |
+            7(5)
+          /  |  \
+       8(1) 9(1) 1(0)
+
+node 1 is leaving, re order start from parent of the leaving node (it's 7)
+
+	    3(3)
+          /  |  \
+       4(0) 5(1) 6(0)
+	     |
+           *7(5)
+          /  |  
+       8(1) 9(1) 
+
+capacity of node 7(3) is greater than capacity of node 5(0) + 1
+
+	    3(3)
+          /  |  \
+       4(0)*7(5) 6(0)
+          /  |  \
+       8(1) 9(1) 5(1)
+
+again process is continue. capacity of node 7(2) is greater than capacity of the 3(0) + 1
+
+	    7(5)
+         /  /  \  \
+        /  /    \   \
+     8(1) 9(1) 5(1) 3(3)
+                    /  \
+                  4(0) 6(0)
+
+node 7 is reach the root. so re order process will stop.
+
 ```
