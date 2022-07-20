@@ -97,7 +97,7 @@ There are several cases can happen while a node leaving from the network
 	    /   
 	  3(1)  
 
-3 is leaving, just delete node 3. (re order happens, explain this later)
+3 is leaving, just delete node 3. (re order happens at node 2, explain this later)
 	    
              1(1)          2(2)    
 	      |     --->    |         
@@ -136,4 +136,32 @@ There are several cases can happen while a node leaving from the network
              1(1)         
 	      |          
 	     3(1)               
+```
+
+#### case c: leaving node has more than 1 child
+
+```
+             1(1)              5(3)
+	      |                 
+	     2(2)              
+	   /  |  \
+	3(1) 4(0) 7(4)   
+
+2 is leaving, the child which has more capacity will reply the place of the leaving node 2. 
+	    
+             1(1)              5(3)
+	      |                 
+	     7(4)              
+	     
+	*3(1) *4(0)
+ 
+remaining children (3, 4) join to the network where node has more capacity. 7 has more capacity, so 3 join to the node 7. after that 5 and 7 have same capacity(3). so 4 can join to either 7 or 5. 
+
+             1(1)            7(4)              5(3)
+	      |              / \                |
+	     7(4)  ---->  1(1)  3(1)           4(0)
+	      |
+	     3(1) 
+          
+           re order happens at node 7
 ```
