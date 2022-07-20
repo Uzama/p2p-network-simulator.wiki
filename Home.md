@@ -8,9 +8,9 @@ A REST API application to simulate a **p2p network** with a tree topology. Follo
 
 ## How a new node join to the network?
 
-Add the new node to a node which contains most capacity in the network.
+Add the new node to a node which contains the most free capacity in the network.
 
-#### case 1: have a node with enough capacity
+#### case 1: have a node with free capacity
 
 ```
              1(1)
@@ -28,7 +28,7 @@ Add the new node to a node which contains most capacity in the network.
 	  3(0)  4(0)
 ```
 
-#### case 2: there are no capacity to join
+#### case 2: there are no free capacity to join
  
 ```
              1(1)             
@@ -46,7 +46,7 @@ Add the new node to a node which contains most capacity in the network.
 	  3(0)  4(0)
 ```
 
-#### case 3: have more nodes with enough capacity
+#### case 3: have more nodes with free capacity
 
 ```
              1(1)              5(3)
@@ -55,7 +55,7 @@ Add the new node to a node which contains most capacity in the network.
 	    /   
 	  3(1)  
 
-6 is new node, have enough capacity in node 2, 3, & 5. but 5 has more capacity(3). 6 will join to 5.
+6 is new node, network has free capacity in node 2, 3, & 5. but 5 has the most free capacity(3). 6 will join to 5.
 	    
              1(1)              5(3)
 	      |                 |
@@ -147,7 +147,7 @@ There are several cases can happen while a node leaving from the network
 	   /  |  \
 	3(1) 4(0) 7(4)   
 
-2 is leaving, the child which has the most capacity will replace the place of the leaving node 2. 
+2 is leaving, the child which has the most free capacity will replace the place of the leaving node 2. 
 	    
              1(1)              5(3)
 	      |                 
@@ -155,9 +155,9 @@ There are several cases can happen while a node leaving from the network
 	     
 	*3(1) *4(0)
  
-remaining children (3, 4) join to the network where nodes have the most capacity. 
-1. 7 has the most capacity, so 3 join to the node 7. 
-2. after that, 5 and 7 have same capacity(3). so 4 can join to either 7 or 5. 
+remaining children (3, 4) join the network where nodes have the most free capacity. 
+1. 7 has the most free capacity, so 3 join to the node 7. 
+2. after that, 5 and 7 have same free capacity(3). so 4 can join to either 7 or 5. 
 
              1(1)            7(4)              5(3)
 	      |              / \                |
