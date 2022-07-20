@@ -1,4 +1,4 @@
-### Overview
+## Overview
 
 A REST API application to simulate a **p2p network** with a tree topology. Following are the endpoints to interact with the program using HTTP calls
 
@@ -6,13 +6,11 @@ A REST API application to simulate a **p2p network** with a tree topology. Follo
 2. In this step we just assign the node to the best-fitting parent (the node with the most free capacity). With the second endpoint, the node can communicate to the service that it is leaving the network. In this case, we want to reorder the current node tree (not all the network) to build the solution where the tree has the fewest number of depth levels.
 3. The last endpoint will reflect the status of the network, returning a list of encoded strings.
 
-***
-
-### How a new node join to the network?
+## How a new node join to the network?
 
 Add the new node to a node which contains most capacity in the network.
 
-case 1: have a node with enough capacity
+#### case 1: have a node with enough capacity
 
 ```
              1(1)
@@ -30,8 +28,8 @@ case 1: have a node with enough capacity
 	  3(0)  4(0)
 ```
 
-case 2: there are no capacity to join. so new node will form a new tree
-
+#### case 2: there are no capacity to join
+ 
 ```
              1(1)             
 	      | 
@@ -48,7 +46,7 @@ case 2: there are no capacity to join. so new node will form a new tree
 	  3(0)  4(0)
 ```
 
-case 3: have more nodes with enough capacity. so new node will join to the node which has more capacity
+#### case 3: have more nodes with enough capacity
 
 ```
              1(1)              5(3)
@@ -68,3 +66,74 @@ case 3: have more nodes with enough capacity. so new node will join to the node 
 
 ### How new node leave from the network?
 
+There are several cases can happen while a node leaving from the network
+
+#### case a: leaf node is leaving
+
+#### _case a-1: the leaving node is the root of the tree_
+
+```
+             1(1)              5(3)
+	      |                 
+	     2(2)              
+	    /   
+	  3(1)  
+
+5 is leaving, delete the entire node tree
+	    
+             1(1)             
+	      |                 
+	     2(2)             
+	    /   
+	  3(1)  
+```
+
+#### _case a-2: the leaving node is not the root of the tree_
+
+```
+             1(1)           
+	      |                 
+	     2(2)              
+	    /   
+	  3(1)  
+
+3 is leaving, just delete node 3. (re order happens, explain this later)
+	    
+             1(1)          2(2)    
+	      |     --->    |         
+	     2(2)          1(1)             
+```
+
+#### case b: leaving node has exactly one child
+
+#### _case b-1: the leaving node is the root of the tree_
+
+```
+             1(1)              
+	      |                 
+	     2(2)              
+	    /   
+	  3(1)  
+
+1 is leaving, node 2 become root of the tree
+	    
+             2(2)             
+	      |                 
+	     3(1)              
+```
+
+#### _case b-2: the leaving node is not the root of the tree_
+
+```
+             1(1)           
+	      |                 
+	     2(2)              
+	    /   
+	  3(1)  
+
+2 is leaving, node 3 will join to 1 (parent of the leaving node)
+	    
+             1(1)         
+	      |          
+	     3(1)               
+```
