@@ -193,7 +193,7 @@ node 1 is leaving, re order start from parent of the leaving node (it's 7)
           /  |  
        8(1) 9(1) 
 
-capacity of node 7(3) is greater than capacity of node 5(0) + 1
+capacity of node 7(3) is greater than the capacity of node 5(0) + 1
 
 	    3(3)
           /  |  \
@@ -201,7 +201,7 @@ capacity of node 7(3) is greater than capacity of node 5(0) + 1
           /  |  \
        8(1) 9(1) 5(1)
 
-again process is continue. capacity of node 7(2) is greater than capacity of the 3(0) + 1
+again process is continue at node 7. capacity of node 7(2) is greater than the capacity of the 3(0) + 1
 
 	    7(5)
          /  /  \  \
@@ -210,6 +210,6 @@ again process is continue. capacity of node 7(2) is greater than capacity of the
                     /  \
                   4(0) 6(0)
 
-node 7 is reach the root. so re order process will stop.
+node 7 is reach the root of the tree. so re order process will stop.
 
 ```
