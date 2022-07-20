@@ -8,7 +8,7 @@ A REST API application to simulate a **p2p network** with a tree topology. Follo
 
 ## How a new node join to the network?
 
-Add the new node to a node which contains the most free capacity in the network.
+Add the new node to the node which contains the most free capacity in the network.
 
 #### case 1: have a node with free capacity
 
