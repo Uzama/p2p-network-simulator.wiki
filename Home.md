@@ -213,3 +213,44 @@ again process is continue at node 7. capacity of node 7(2) is greater than the c
 node 7 is reach the root of the tree. so re order process will stop.
 
 ```
+
+## How the network trace looks like?
+
+The trees in the network topology can be encoded as a single string. so trace of the network is represent by list of encoded strings. node is represent by id(#children/max capacity) and encoded string contains nodes with nested square brackets, which represent the children of each node.
+
+```
+Eg: 1
+
+	   3(3)
+           /  \ 
+        4(0)  5(1) 
+
+encoded string: "3(2/3)[ 4(0/0) 5(0/1) ]"
+
+Eg: 2
+
+	    3(3)
+          /  |  \
+       4(0) 5(1) 6(0)
+	     |
+            7(5)
+          /  |  \
+       8(1) 9(1) 1(0)
+
+encoded string: "3(3/3)[ 4(0/0) 5(1/1)[ 7(3/5)[ 8(0/1) 9(0/1) 1(0/0) ] ] 6(0/0) ]" 
+
+Eg: 3	
+
+	    3(3)                    10(2)
+          /  |  \                     |
+       4(0) 5(1) 6(0)               11(1)
+	     |
+            7(5)
+          /  |  \
+       8(1) 9(1) 1(0)	
+
+encoded string: [
+    "3(3/3)[ 4(0/0) 5(1/1)[ 7(3/5)[ 8(0/1) 9(0/1) 1(0/0) ] ] 6(0/0) ]",
+    "10(1/2)[ 11(0/1) ]"
+]	
+```
