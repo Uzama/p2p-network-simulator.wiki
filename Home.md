@@ -70,7 +70,7 @@ There are several cases can happen while a node leaving from the network
 
 #### case a: leaf node is leaving
 
-#### _case a-1: the leaving node is the root of the tree_
+#### _case a-1: leaving node is the root of the tree_
 
 ```
              1(1)              5(3)
@@ -88,7 +88,7 @@ There are several cases can happen while a node leaving from the network
 	  3(1)  
 ```
 
-#### _case a-2: the leaving node is not the root of the tree_
+#### _case a-2: leaving node is not the root of the tree_
 
 ```
              1(1)           
@@ -106,7 +106,7 @@ There are several cases can happen while a node leaving from the network
 
 #### case b: leaving node has exactly one child
 
-#### _case b-1: the leaving node is the root of the tree_
+#### _case b-1: leaving node is the root of the tree_
 
 ```
              1(1)              
@@ -122,7 +122,7 @@ There are several cases can happen while a node leaving from the network
 	     3(1)              
 ```
 
-#### _case b-2: the leaving node is not the root of the tree_
+#### _case b-2: leaving node is not the root of the tree_
 
 ```
              1(1)           
