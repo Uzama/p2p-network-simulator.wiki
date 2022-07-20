@@ -64,7 +64,7 @@ Add the new node to a node which contains most capacity in the network.
 	  3(1)  
 ```
 
-### How a node leave from the network?
+## How a node leave from the network?
 
 There are several cases can happen while a node leaving from the network
 
@@ -168,7 +168,7 @@ remaining children (3, 4) join to the network where node has more capacity.
            re order happens at node 7
 ```
 
-### How re order happens?
+## How re order happens?
 
 Re order happens after a node leaving from the network. It happens at child node or parent node of the leaving node. Recursively re order the node to make sure that the tree's depth would become smaller. The node moving up words based on its capacity and its parent's capacity.
 
