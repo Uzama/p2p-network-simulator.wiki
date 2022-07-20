@@ -97,7 +97,7 @@ There are several cases can happen while a node leaving from the network
 	    /   
 	  3(1)  
 
-3 is leaving, just delete node 3. (re order happens at node 2, explain this later)
+3 is leaving, just delete node 3. (reorder happens at node 2, explain this later)
 	    
              1(1)          2(2)    
 	      |     --->    |         
@@ -147,7 +147,7 @@ There are several cases can happen while a node leaving from the network
 	   /  |  \
 	3(1) 4(0) 7(4)   
 
-2 is leaving, the child which has more capacity will reply the place of the leaving node 2. 
+2 is leaving, the child which has the most capacity will replace the place of the leaving node 2. 
 	    
              1(1)              5(3)
 	      |                 
@@ -155,9 +155,9 @@ There are several cases can happen while a node leaving from the network
 	     
 	*3(1) *4(0)
  
-remaining children (3, 4) join to the network where node has more capacity. 
-1. 7 has more capacity, so 3 join to the node 7. 
-2. after that 5 and 7 have same capacity(3). so 4 can join to either 7 or 5. 
+remaining children (3, 4) join to the network where nodes have the most capacity. 
+1. 7 has the most capacity, so 3 join to the node 7. 
+2. after that, 5 and 7 have same capacity(3). so 4 can join to either 7 or 5. 
 
              1(1)            7(4)              5(3)
 	      |              / \                |
@@ -165,14 +165,14 @@ remaining children (3, 4) join to the network where node has more capacity.
 	      |
 	     3(1) 
           
-           re order happens at node 7
+           reorder happens at node 7
 ```
 
-## How re order happens?
+## How reorder happens?
 
-Re order happens after a node leaving from the network. It happens at child node or parent node of the leaving node. Recursively re order the node to make sure that the tree's depth would become smaller. The node moving up words based on its capacity and its parent's capacity.
+Reorder happens after a node leaving from the network. It happens at child node or parent node of the leaving node. Recursively reorder the node to make sure that the tree's depth would become smaller. The node moving upwards based on its free capacity and its parent's free capacity.
 
-if the node has sufficient capacity (parent node capacity +1), then re order the node with its parent. it means make the parent node as child of the node. this process continue till the node capacity is not enough to re order or it reaches the root of the node
+if the node has sufficient free capacity (parent node free capacity +1), then reorder the node with its parent. it means make the parent node as child of the node. this process continue till the node capacity is not enough to reorder or it reaches the root of the node
 
 ```
 	    3(3)
@@ -183,7 +183,7 @@ if the node has sufficient capacity (parent node capacity +1), then re order the
           /  |  \
        8(1) 9(1) 1(0)
 
-node 1 is leaving, re order start from parent of the leaving node (it's 7)
+node 1 is leaving, reorder start from parent of the leaving node (it's 7)
 
 	    3(3)
           /  |  \
@@ -193,7 +193,7 @@ node 1 is leaving, re order start from parent of the leaving node (it's 7)
           /  |  
        8(1) 9(1) 
 
-capacity of node 7(3) is greater than the capacity of node 5(0) + 1
+free capacity of node 7(3) is greater than the free capacity of node 5(0) + 1
 
 	    3(3)
           /  |  \
@@ -201,7 +201,8 @@ capacity of node 7(3) is greater than the capacity of node 5(0) + 1
           /  |  \
        8(1) 9(1) 5(1)
 
-again process is continue at node 7. capacity of node 7(2) is greater than the capacity of the 3(0) + 1
+again process is continue at node 7. 
+free capacity of node 7(2) is greater than the free capacity of the node 3(0) + 1
 
 	    7(5)
          /  /  \  \
@@ -210,7 +211,7 @@ again process is continue at node 7. capacity of node 7(2) is greater than the c
                     /  \
                   4(0) 6(0)
 
-node 7 is reach the root of the tree. so re order process will stop.
+node 7 is reach the root of the tree. so reorder process will stop.
 
 ```
 
