@@ -155,7 +155,9 @@ There are several cases can happen while a node leaving from the network
 	     
 	*3(1) *4(0)
  
-remaining children (3, 4) join to the network where node has more capacity. 7 has more capacity, so 3 join to the node 7. after that 5 and 7 have same capacity(3). so 4 can join to either 7 or 5. 
+remaining children (3, 4) join to the network where node has more capacity. 
+1. 7 has more capacity, so 3 join to the node 7. 
+2. after that 5 and 7 have same capacity(3). so 4 can join to either 7 or 5. 
 
              1(1)            7(4)              5(3)
 	      |              / \                |
